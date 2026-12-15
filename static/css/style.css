@@ -35,6 +35,19 @@ footer b{display:block;font-family:Jost,sans-serif;font-weight:300;font-style:no
 .lb .x{top:.4rem;right:.6rem}.lb .p{left:.4rem;top:50%;transform:translateY(-50%)}.lb .n{right:.4rem;top:50%;transform:translateY(-50%)}
 @media(max-width:600px){.gallery{columns:2 150px;column-gap:8px;padding:3rem 8px 4rem}.gallery button{margin-bottom:8px}.lb .p,.lb .n{top:auto;bottom:.5rem;transform:none}}
 
+/* Cover: light lake photo, names in the sky */
+.hero--cover{align-items:flex-start;padding:10svh 1.5rem 0}
+.hero--cover img{object-position:50% 62%;filter:none}
+.hero--cover::after{background:linear-gradient(to bottom,rgba(239,232,221,.55) 0%,rgba(239,232,221,0) 38%,rgba(20,17,15,0) 78%,var(--bg) 100%)}
+.hero--cover h1,.hero--cover .date{color:#2b231d}
+.hero--cover .eyebrow{color:#8a6a3c}
+.hero--cover h1 em{color:#a9824a}
+.hero--cover .rule{background:#a9824a;height:40px;margin-top:1.6rem}
+@media(min-width:900px){
+.hero--cover{background:#efe8dd;padding:0;align-items:center}
+.hero--cover img{object-position:50% 55%}
+.hero--cover::after{background:none}
+}
 /* Ten-photo editorial grid */
 .gallery.grid10{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(180px,26vw,380px);gap:14px;max-width:1200px;padding:5rem 14px 5rem}
 .gallery.grid10 button{margin:0;height:100%}

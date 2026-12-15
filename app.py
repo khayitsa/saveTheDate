@@ -12,7 +12,7 @@ EVENT = {
     "partners": ("Greg", "Leah"),
     "date_text": "June 2028",
     "tagline": "Greg & Leah are getting married",
-    "hero_image": "30.jpg",   # file in static/images
+    "hero_image": "39.jpg",   # file in static/images
     "og_image": "og.jpg",     # file in static/images
 }
 
