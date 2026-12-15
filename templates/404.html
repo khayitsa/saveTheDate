@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found · {{ event.partners[0] }} &amp; {{ event.partners[1] }}{% endblock %}
+
+{% block body %}
+<header class="hero hero--plain">
+  <div>
+    <p class="eyebrow">Save the Date</p>
+    <h1>{{ event.partners[0] }} <em>&amp;</em> {{ event.partners[1] }}</h1>
+    <p class="date">Nothing here, but we'll see you in {{ event.date_text }}</p>
+    <p class="back"><a href="{{ url_for('index') }}">Back to the photos</a></p>
+  </div>
+</header>
+{% endblock %}

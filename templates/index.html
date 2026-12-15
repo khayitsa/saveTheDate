@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block meta %}
+<meta name="description" content="{{ event.partners[0] }} and {{ event.partners[1] }} are getting married. Save the date: {{ event.date_text }}.">
+<meta property="og:title" content="Save the Date · {{ event.partners[0] }} &amp; {{ event.partners[1] }} · {{ event.date_text }}">
+<meta property="og:description" content="{{ event.partners[0] }} and {{ event.partners[1] }} are getting married.">
+<meta property="og:image" content="{{ og_image_url }}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+
+{% block body %}
+<header class="hero">
+  <img src="{{ hero_url }}" alt="{{ event.partners[0] }} and {{ event.partners[1] }} embracing, her engagement ring in view">
+  <div>
+    <p class="eyebrow">Save the Date</p>
+    <h1>{{ event.partners[0] }} <em>&amp;</em> {{ event.partners[1] }}</h1>
+    <p class="date">{{ event.date_text }}</p>
+    <div class="rule"></div>
+  </div>
+</header>
+
+<main class="gallery" id="g" aria-label="Photo gallery">
+  {% for p in photos %}
+  <button type="button" aria-label="Open photo {{ loop.index }}" data-full="{{ url_for('static', filename='images/' ~ p.file) }}">
+    <img src="{{ url_for('static', filename='images/' ~ p.file) }}" width="{{ p.width }}" height="{{ p.height }}" loading="lazy" decoding="async" alt="{{ event.partners[0] }} and {{ event.partners[1] }} engagement photo {{ loop.index }}">
+  </button>
+  {% endfor %}
+</main>
+
+<footer><b>Save the Date</b>{{ event.tagline }} &middot; {{ event.date_text }}</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="x" aria-label="Close">&times;</button>
+  <button type="button" class="p" aria-label="Previous">&#8249;</button>
+  <img alt="">
+  <button type="button" class="n" aria-label="Next">&#8250;</button>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/gallery.js') }}"></script>
+{% endblock %}
