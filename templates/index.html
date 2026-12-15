@@ -20,9 +20,9 @@
   </div>
 </header>
 
-<main class="gallery" id="g" aria-label="Photo gallery">
+<main class="gallery grid10" id="g" aria-label="Photo gallery">
   {% for p in photos %}
-  <button type="button" aria-label="Open photo {{ loop.index }}" data-full="{{ url_for('static', filename='images/' ~ p.file) }}">
+  <button type="button" class="t{{ loop.index }}" aria-label="Open photo {{ loop.index }}" data-full="{{ url_for('static', filename='images/' ~ p.file) }}">
     <img src="{{ url_for('static', filename='images/' ~ p.file) }}" width="{{ p.width }}" height="{{ p.height }}" loading="lazy" decoding="async" alt="{{ event.partners[0] }} and {{ event.partners[1] }} engagement photo {{ loop.index }}">
   </button>
   {% endfor %}

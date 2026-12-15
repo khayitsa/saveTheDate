@@ -1,5 +1,4 @@
 """Greg & Leah — Save the Date (Flask)."""
-import re
 from pathlib import Path
 
 from flask import Flask, render_template, url_for
@@ -17,20 +16,21 @@ EVENT = {
     "og_image": "og.jpg",     # file in static/images
 }
 
-# Gallery photos are named 01.jpg, 02.jpg, ... (og.jpg is only for link previews).
-_PHOTO_RE = re.compile(r"^\d+\.jpe?g$", re.IGNORECASE)
+# The ten gallery photos, in layout order (files in static/images).
+# Swap any file name to change a photo; the layout keeps its shape.
+GALLERY = ["34.jpg", "16.jpg", "21.jpg", "31.jpg", "44.jpg",
+           "53.jpg", "45.jpg", "32.jpg", "24.jpg", "36.jpg"]
 
 app = Flask(__name__)
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 60 * 60 * 24 * 7  # cache static files for a week
 
 
 def _load_photos():
-    """Scan static/images once at startup and read each photo's size,
+    """Read each gallery photo's size once at startup,
     so the browser can reserve space and avoid layout jumps while loading."""
     photos = []
-    for path in sorted(IMAGE_DIR.iterdir(), key=lambda p: p.name):
-        if not _PHOTO_RE.match(path.name):
-            continue
+    for name in GALLERY:
+        path = IMAGE_DIR / name
         with Image.open(path) as im:
             width, height = im.size
         photos.append({"file": path.name, "width": width, "height": height})
