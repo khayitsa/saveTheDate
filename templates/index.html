@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 
 {% block meta %}
-<meta name="description" content="{{ event.partners[0] }} and {{ event.partners[1] }} are getting married. Save the date: {{ event.date_text }}.">
-<meta property="og:title" content="Save the Date · {{ event.partners[0] }} &amp; {{ event.partners[1] }} · {{ event.date_text }}">
-<meta property="og:description" content="{{ event.partners[0] }} and {{ event.partners[1] }} are getting married.">
+<meta name="description" content="{{ event.message[0] }} {{ event.message[1] }}">
+<meta property="og:title" content="Save the Date · {{ event.partners[0] }} &amp; {{ event.partners[1] }}">
+<meta property="og:description" content="{{ event.message[0] }}">
 <meta property="og:image" content="{{ og_image_url }}">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -11,14 +11,19 @@
 
 {% block body %}
 <header class="hero hero--cover">
-  <img src="{{ hero_url }}" alt="{{ event.partners[0] }} lifting {{ event.partners[1] }} in a twirl on a terrace by the lake">
+  <img src="{{ hero_url }}" alt="{{ event.partners[1] }} lifting {{ event.partners[0] }} in a twirl on a terrace by the lake">
   <div>
     <p class="eyebrow">Save the Date</p>
     <h1>{{ event.partners[0] }} <em>&amp;</em> {{ event.partners[1] }}</h1>
-    <p class="date">{{ event.date_text }}</p>
     <div class="rule"></div>
   </div>
 </header>
+
+<section class="note" aria-label="Our news">
+  {% for line in event.message %}
+  <p{% if loop.first %} class="lead"{% elif loop.last %} class="more"{% endif %}>{{ line }}</p>
+  {% endfor %}
+</section>
 
 <main class="gallery grid10" id="g" aria-label="Photo gallery">
   {% for p in photos %}
@@ -28,7 +33,7 @@
   {% endfor %}
 </main>
 
-<footer><b>Save the Date</b>{{ event.tagline }} &middot; {{ event.date_text }}</footer>
+<footer><b>Save the Date</b>{{ event.partners[0] }} &amp; {{ event.partners[1] }}</footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button type="button" class="x" aria-label="Close">&times;</button>
