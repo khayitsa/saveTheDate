@@ -1,4 +1,4 @@
-"""Leah & Gregory — Save the Date (Flask)."""
+"""Greg & Leah — Save the Date (Flask)."""
 from pathlib import Path
 
 from flask import Flask, render_template, url_for
@@ -9,7 +9,7 @@ IMAGE_DIR = BASE_DIR / "static" / "images"
 
 # Edit these to change the page text without touching the template.
 EVENT = {
-    "partners": ("Leah", "Gregory"),
+    "partners": ("Greg", "Leah"),
     "date_text": "June 2028",
     # Leah's wording, one paragraph per line.
     "message": [

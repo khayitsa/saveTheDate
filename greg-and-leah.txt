@@ -1,0 +1,32 @@
+diff --git a/app.py b/app.py
+index a5ff18b..3b77371 100644
+--- a/app.py
++++ b/app.py
+@@ -1,4 +1,4 @@
+-"""Leah & Gregory — Save the Date (Flask)."""
++"""Greg & Leah — Save the Date (Flask)."""
+ from pathlib import Path
+ 
+ from flask import Flask, render_template, url_for
+@@ -9,7 +9,7 @@ IMAGE_DIR = BASE_DIR / "static" / "images"
+ 
+ # Edit these to change the page text without touching the template.
+ EVENT = {
+-    "partners": ("Leah", "Gregory"),
++    "partners": ("Greg", "Leah"),
+     "date_text": "June 2028",
+     # Leah's wording, one paragraph per line.
+     "message": [
+diff --git a/templates/index.html b/templates/index.html
+index f16cb6f..bd38e12 100644
+--- a/templates/index.html
++++ b/templates/index.html
+@@ -11,7 +11,7 @@
+ 
+ {% block body %}
+ <header class="hero hero--cover">
+-  <img src="{{ hero_url }}" alt="{{ event.partners[1] }} lifting {{ event.partners[0] }} in a twirl on a terrace by the lake">
++  <img src="{{ hero_url }}" alt="{{ event.partners[0] }} lifting {{ event.partners[1] }} in a twirl on a terrace by the lake">
+   <div>
+     <p class="eyebrow">Save the Date</p>
+     <h1>{{ event.partners[0] }} <em>&amp;</em> {{ event.partners[1] }}</h1>
