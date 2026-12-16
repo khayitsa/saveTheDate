@@ -10,8 +10,10 @@
 {% endblock %}
 
 {% block body %}
-<header class="hero hero--cover">
-  <img src="{{ hero_url }}" alt="{{ event.partners[0] }} lifting {{ event.partners[1] }} in a twirl on a terrace by the lake">
+<header class="hero hero--castle" id="top">
+  <figure class="window">
+    <img src="{{ hero_url }}" alt="{{ event.hero_alt }}">
+  </figure>
   <div>
     <p class="eyebrow">Save the Date</p>
     <h1>{{ event.partners[0] }} <em>&amp;</em> {{ event.partners[1] }}</h1>
@@ -19,19 +21,29 @@
   </div>
 </header>
 
-<section class="note" aria-label="Our news">
-  {% for line in event.message %}
-  <p{% if loop.first %} class="lead"{% elif loop.last %} class="more"{% endif %}>{{ line }}</p>
-  {% endfor %}
+<div class="pillar pl" aria-hidden="true"></div>
+<div class="pillar pr" aria-hidden="true"></div>
+
+<section class="note reveal" aria-label="Our news">
+  <div class="door">
+    <p class="mono" aria-hidden="true">{{ event.partners[0][0] }}<em>&amp;</em>{{ event.partners[1][0] }}</p>
+    {% for line in event.message %}
+    <p{% if loop.first %} class="lead"{% elif loop.last %} class="more"{% endif %}>{{ line }}</p>
+    {% endfor %}
+  </div>
 </section>
 
 <main class="gallery grid10" id="g" aria-label="Photo gallery">
   {% for p in photos %}
-  <button type="button" class="t{{ loop.index }}" aria-label="Open photo {{ loop.index }}" data-full="{{ url_for('static', filename='images/' ~ p.file) }}">
+  <button type="button" class="t{{ loop.index }} reveal" aria-label="Open photo {{ loop.index }}" data-full="{{ url_for('static', filename='images/' ~ p.file) }}">
     <img src="{{ url_for('static', filename='images/' ~ p.file) }}" width="{{ p.width }}" height="{{ p.height }}" loading="lazy" decoding="async" alt="{{ event.partners[0] }} and {{ event.partners[1] }} engagement photo {{ loop.index }}">
   </button>
   {% endfor %}
 </main>
+
+<figure class="finale reveal">
+  <img src="{{ finale_url }}" alt="{{ event.finale_alt }}" loading="lazy" decoding="async">
+</figure>
 
 <footer><b>Save the Date</b>{{ event.partners[0] }} &amp; {{ event.partners[1] }}</footer>
 
@@ -45,4 +57,5 @@
 
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/gallery.js') }}"></script>
+<script src="{{ url_for('static', filename='js/castle.js') }}"></script>
 {% endblock %}

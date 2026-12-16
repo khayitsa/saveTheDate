@@ -18,13 +18,16 @@ EVENT = {
         "For now, we wanted to give you a little advance notice so you can pencil us into your calendars.",
         "More details to follow.",
     ],
-    "hero_image": "39.jpg",   # file in static/images
+    "hero_image": "34.jpg",   # file in static/images
+    "hero_alt": "Greg proposing to Leah under the ivy-covered stone pillars",
+    "finale_image": "35.jpg",  # the arched photo at the bottom of the page
+    "finale_alt": "Greg and Leah holding hands in the stone gazebo",
     "og_image": "og.jpg",     # file in static/images
 }
 
 # The ten gallery photos, in layout order (files in static/images).
 # Swap any file name to change a photo; the layout keeps its shape.
-GALLERY = ["34.jpg", "16.jpg", "21.jpg", "31.jpg", "44.jpg",
+GALLERY = ["58.jpg", "16.jpg", "21.jpg", "31.jpg", "44.jpg",
            "53.jpg", "45.jpg", "32.jpg", "24.jpg", "36.jpg"]
 
 app = Flask(__name__)
@@ -53,6 +56,7 @@ def index():
         event=EVENT,
         photos=PHOTOS,
         hero_url=url_for("static", filename=f"images/{EVENT['hero_image']}"),
+        finale_url=url_for("static", filename=f"images/{EVENT['finale_image']}"),
         og_image_url=url_for("static", filename=f"images/{EVENT['og_image']}", _external=True),
     )
 
